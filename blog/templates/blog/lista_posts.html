@@ -1,0 +1,49 @@
+{% extends "blog/base.html" %}
+{% block titulo %}Pages — DevBlog{% endblock %}
+
+{% block contenido %}
+<h1>Posts</h1>
+{% if user.is_authenticated %}
+<p><a href="{% url 'crear_post' %}" class="btn btn-verde">+ Nuevo Post</a></p>
+{% endif %}
+
+{% if posts %}
+<table>
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Categoría</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for post in posts %}
+        <tr>
+            <td>
+                {% if post.imagen %}
+                <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}"
+                     style="width:48px; height:38px; object-fit:cover; vertical-align:middle; margin-right:8px;">
+                {% endif %}
+                {{ post.titulo }}
+            </td>
+            <td>{{ post.autor.username|default:"—" }}</td>
+            <td>{{ post.categoria.nombre|default:"—" }}</td>
+            <td>{{ post.fecha_publicacion|date:"d/m/Y" }}</td>
+            <td>
+                <a href="{% url 'detalle_post' post.id %}" class="btn btn-azul">Leer más</a>
+                {% if user.is_authenticated %}
+                <a href="{% url 'editar_post' post.id %}" class="btn btn-verde">Editar</a>
+                <a href="{% url 'eliminar_post' post.id %}" class="btn btn-rojo"
+                   onclick="return confirm('¿Eliminar este post?')">Eliminar</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hay páginas aún.</p>
+{% endif %}
+{% endblock %}

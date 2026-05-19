@@ -1,0 +1,18 @@
+{% extends "blog/base.html" %}
+{% block titulo %}{{ mensaje.asunto }} — DevBlog{% endblock %}
+
+{% block contenido %}
+<h1>{{ mensaje.asunto }}</h1>
+<p>
+    <strong>De:</strong> {{ mensaje.remitente.username }} |
+    <strong>Para:</strong> {{ mensaje.destinatario.username }} |
+    <strong>Fecha:</strong> {{ mensaje.fecha|date:"d/m/Y H:i" }}
+</p>
+<hr>
+<div class="contenedor">
+    <p>{{ mensaje.cuerpo|linebreaks }}</p>
+</div>
+<br>
+<a href="{% url 'nuevo_mensaje' %}" class="btn btn-verde">Responder</a>
+<a href="{% url 'bandeja_entrada' %}" class="btn btn-gris" style="margin-left:8px;">← Volver</a>
+{% endblock %}

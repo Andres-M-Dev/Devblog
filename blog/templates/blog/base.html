@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}DevBlog{% endblock %}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0ede8;
+            min-height: 100vh;
+        }
+        nav {
+            background-color: #0d0d0d;
+            border-bottom: 3px solid #c84b31;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            height: 56px;
+            flex-wrap: wrap;
+        }
+        .nav-logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            margin-right: 25px;
+            letter-spacing: -0.5px;
+        }
+        .nav-logo span { color: #c84b31; }
+        nav a {
+            color: #bbb;
+            text-decoration: none;
+            margin-right: 14px;
+            font-size: 14px;
+        }
+        nav a:hover { color: white; }
+        .nav-derecha { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+        .nav-btn {
+            background-color: #c84b31;
+            color: white !important;
+            padding: 5px 12px;
+            border-radius: 3px;
+        }
+        .nav-btn:hover { background-color: #a83b23 !important; }
+
+        .main { max-width: 900px; margin: 0 auto; padding: 30px 20px; }
+        h1, h2 { color: #333; }
+        hr { border: none; border-top: 1px solid #ccc; margin: 20px 0; }
+
+        table { width: 100%; border-collapse: collapse; background-color: white; }
+        table th, table td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+        table th { background-color: #0d0d0d; color: white; }
+        table tr:nth-child(even) { background-color: #f9f9f9; }
+
+        form p { margin-bottom: 10px; }
+        input[type="text"], input[type="email"], input[type="date"],
+        input[type="password"], textarea, select {
+            width: 100%; padding: 6px; box-sizing: border-box;
+            border: 1px solid #ccc; border-radius: 3px;
+        }
+        input[type="submit"], .btn {
+            padding: 7px 16px; border: none; border-radius: 3px;
+            cursor: pointer; text-decoration: none;
+            font-size: 13px; display: inline-block;
+        }
+        .btn-verde  { background-color: #5a9; color: white; }
+        .btn-azul   { background-color: #36a; color: white; }
+        .btn-rojo   { background-color: #c44; color: white; }
+        .btn-gris   { background-color: #888; color: white; }
+
+        .alerta {
+            padding: 10px; border-radius: 4px;
+            margin-bottom: 15px; border: 1px solid #c3e6cb;
+            background-color: #d4edda; color: #155724;
+        }
+        .contenedor {
+            background-color: white; padding: 20px;
+            border-radius: 5px; border: 1px solid #ddd;
+        }
+        .badge-nuevo {
+            background-color: #c84b31; color: white;
+            border-radius: 10px; padding: 1px 7px; font-size: 11px;
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<nav>
+    <a href="{% url 'inicio' %}" class="nav-logo">Dev<span>Blog</span></a>
+    <a href="{% url 'inicio' %}">Home</a>
+    <a href="{% url 'about' %}">About</a>
+    <a href="{% url 'lista_posts' %}">Pages</a>
+    <a href="{% url 'buscar' %}">Buscar</a>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'bandeja_entrada' %}">Messages</a>
+        <a href="{% url 'lista_categorias' %}">Categorías</a>
+        <div class="nav-derecha">
+            <a href="{% url 'perfil' %}">{{ user.username }}</a>
+            <a href="{% url 'crear_post' %}" class="nav-btn">+ Nuevo Post</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+    {% else %}
+        <div class="nav-derecha">
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'registro' %}" class="nav-btn">Signup</a>
+        </div>
+    {% endif %}
+</nav>
+
+<div class="main">
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alerta">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% block contenido %}{% endblock %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends "blog/base.html" %}
+{% block titulo %}Profile — DevBlog{% endblock %}
+
+{% block contenido %}
+<h1>Mi perfil</h1>
+<hr>
+<div class="contenedor">
+    {% if perfil.avatar %}
+    <p>
+        <img src="{{ perfil.avatar.url }}" alt="Avatar"
+             style="width:90px; height:90px; object-fit:cover; border-radius:50%; border:2px solid #ccc;">
+    </p>
+    {% endif %}
+    <table style="width:auto; border:none;">
+        <tr><td style="border:none; padding:4px 16px 4px 0;"><strong>Usuario</strong></td>
+            <td style="border:none;">{{ user.username }}</td></tr>
+        <tr><td style="border:none; padding:4px 16px 4px 0;"><strong>Nombre</strong></td>
+            <td style="border:none;">{{ user.first_name }} {{ user.last_name }}</td></tr>
+        <tr><td style="border:none; padding:4px 16px 4px 0;"><strong>Email</strong></td>
+            <td style="border:none;">{{ user.email }}</td></tr>
+        <tr><td style="border:none; padding:4px 16px 4px 0;"><strong>Biografía</strong></td>
+            <td style="border:none;">{{ perfil.bio|default:"—" }}</td></tr>
+        <tr><td style="border:none; padding:4px 16px 4px 0;"><strong>Nacimiento</strong></td>
+            <td style="border:none;">{{ perfil.fecha_nacimiento|default:"—" }}</td></tr>
+    </table>
+    <br>
+    <a href="{% url 'editar_perfil' %}" class="btn btn-azul">Editar perfil</a>
+    <a href="{% url 'cambiar_password' %}" class="btn btn-gris" style="margin-left:8px;">Cambiar contraseña</a>
+</div>
+{% endblock %}

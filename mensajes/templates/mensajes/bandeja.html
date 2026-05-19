@@ -1,0 +1,49 @@
+{% extends "blog/base.html" %}
+{% block titulo %}Messages — DevBlog{% endblock %}
+
+{% block contenido %}
+<h1>{% if tipo == "entrada" %}Bandeja de entrada{% else %}Mensajes enviados{% endif %}</h1>
+<p>
+    <a href="{% url 'nuevo_mensaje' %}" class="btn btn-verde">+ Nuevo mensaje</a>
+    {% if tipo == "entrada" %}
+        <a href="{% url 'bandeja_enviados' %}" class="btn btn-gris" style="margin-left:8px;">Ver enviados</a>
+    {% else %}
+        <a href="{% url 'bandeja_entrada' %}" class="btn btn-gris" style="margin-left:8px;">Ver recibidos</a>
+    {% endif %}
+</p>
+
+{% if mensajes %}
+<table>
+    <thead>
+        <tr>
+            <th>{% if tipo == "entrada" %}De{% else %}Para{% endif %}</th>
+            <th>Asunto</th>
+            <th>Fecha</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for mensaje in mensajes %}
+        <tr>
+            <td>
+                {% if tipo == "entrada" %}{{ mensaje.remitente.username }}
+                {% else %}{{ mensaje.destinatario.username }}{% endif %}
+            </td>
+            <td>
+                {% if tipo == "entrada" and not mensaje.leido %}
+                    <strong>{{ mensaje.asunto }}</strong>
+                    <span class="badge-nuevo">nuevo</span>
+                {% else %}
+                    {{ mensaje.asunto }}
+                {% endif %}
+            </td>
+            <td>{{ mensaje.fecha|date:"d/m/Y H:i" }}</td>
+            <td><a href="{% url 'ver_mensaje' mensaje.id %}" class="btn btn-azul">Ver</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hay mensajes.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "blog/base.html" %}
+{% block titulo %}Nuevo mensaje — DevBlog{% endblock %}
+
+{% block contenido %}
+<h1>Nuevo mensaje</h1>
+<div class="contenedor">
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <p>
+            <input type="submit" value="Enviar" class="btn btn-verde">
+            <a href="{% url 'bandeja_entrada' %}" class="btn btn-gris">Cancelar</a>
+        </p>
+    </form>
+</div>
+{% endblock %}

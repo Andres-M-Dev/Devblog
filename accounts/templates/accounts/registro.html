@@ -1,0 +1,14 @@
+{% extends "blog/base.html" %}
+{% block titulo %}Signup — DevBlog{% endblock %}
+
+{% block contenido %}
+<h1>Crear cuenta</h1>
+<div class="contenedor" style="max-width:450px;">
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <p><input type="submit" value="Registrarse" class="btn btn-verde"></p>
+    </form>
+    <p>¿Ya tienes cuenta? <a href="{% url 'login' %}">Iniciar sesión</a></p>
+</div>
+{% endblock %}
